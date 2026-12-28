@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icon.png" alt="DH TechPro icon" width="128">
+
 # DH TechPro
 
 **Request tech support and follow your repair from your phone.**
