@@ -45,7 +45,7 @@ Java · Android SDK 35 (minimum SDK 24) · Supabase · Firebase Cloud Messaging 
 
 ## Contact
 
-| | |
+|---|---|
 | Website | [dahmanytechpro.kesug.com](https://dahmanytechpro.kesug.com/) |
 | Email | [dhtechpro1@gmail.com](mailto:dhtechpro1@gmail.com) |
 | Phone | +216 22 350 703 |
