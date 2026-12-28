@@ -268,7 +268,8 @@ public class Home extends Base {
     }
     void settings() {
         screen("Settings", this::menu);
-        card("Language: English", () -> chooseLang("English", "Fran\u00e7ais", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"));
+        String[] langNames = {"English", "Fran\u00e7ais", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"};
+        card("Language: " + langNames[lang()], () -> chooseLang(langNames));
         card(light() ? "Theme: Bright\nTap to switch to dark" : "Theme: Dark\nTap to switch to bright", this::toggleTheme);
             }
     static final String KOFI = "https://ko-fi.com/dahmany";
