@@ -272,14 +272,22 @@ public class Home extends Base {
         sp.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, items));
         sp.setBackground(box(0x66100818, 0xff5b2a8a)); sp.setMinimumHeight(dp(48)); return add(sp);
     }
+    // a field that autofill and keyboard suggestions cannot fill with personal details
+    EditText plain(String hint) {
+        EditText e = new EditText(this) {
+            @Override public int getAutofillType() { return android.view.View.AUTOFILL_TYPE_NONE; }
+        };
+        e.setHint(tr(hint)); e.setSingleLine(true);
+        e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
+        e.setImeOptions(android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
+        if (android.os.Build.VERSION.SDK_INT >= 26) e.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
+        e.setTextColor(fg()); e.setHintTextColor(android.graphics.Color.GRAY);
+        e.setBackground(box(panel(), line())); e.setPadding(dp(14), dp(14), dp(14), dp(14)); return add(e);
+    }
     void newRequest() {
         screen("Request support", this::home);
         Spinner type = pick("Device type *", "Select device type", "Desktop", "Laptop", "All-in-One", "Phone", "Tablet", "Server", "Other");
-        EditText brand = input("Brand", 0), model = input("Model", 0), os = input("OS version", 0);
-        for (EditText e : new EditText[]{brand, model, os}) {
-            e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS | InputType.TYPE_TEXT_VARIATION_FILTER);
-            if (android.os.Build.VERSION.SDK_INT >= 26) e.setImportantForAutofill(android.view.View.IMPORTANT_FOR_AUTOFILL_NO);
-        }
+        EditText brand = plain("Brand"), model = plain("Model"), os = plain("OS version");
         EditText problem = input("Describe the problem *", InputType.TYPE_TEXT_FLAG_MULTI_LINE); problem.setMinLines(4);
         EditText name = input("Full name *", 0); name.setText(prefs().getString("name", ""));
         EditText phone = input("Phone number *", 0); phone.setInputType(InputType.TYPE_CLASS_PHONE); 

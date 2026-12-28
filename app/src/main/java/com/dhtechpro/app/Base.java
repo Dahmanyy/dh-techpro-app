@@ -178,7 +178,13 @@ public class Base extends Activity {
         public void setColorFilter(ColorFilter f) {}
         public int getOpacity() { return PixelFormat.OPAQUE; }
     }
+    ScrollView scroller; String current; int pending;
+    final java.util.Map<String, Integer> places = new java.util.HashMap<>();
     void screen(String title, Runnable onBack) {
+        if (scroller != null && pending == 0) places.put(current, scroller.getScrollY());
+        current = title;
+        boolean list = java.util.Arrays.asList("Home", "Requests", "My requests", "Menu", "Services").contains(title);
+        pending = list && places.containsKey(title) ? places.get(title) : 0;
         back = onBack; busy = 0;
         getWindow().setStatusBarColor(light() ? 0xfff7f6fb : Color.BLACK); getWindow().setNavigationBarColor(Color.BLACK);
         getWindow().getDecorView().setSystemUiVisibility(light() ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0);
@@ -203,6 +209,13 @@ public class Base extends Activity {
         ScrollView sc = new ScrollView(this); col.addView(sc, new LinearLayout.LayoutParams(-1, 0, 1));
         page = new LinearLayout(this); page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(18), dp(14), dp(18), dp(32)); sc.addView(page);
+        scroller = sc;
+        sc.setOnTouchListener((x, e) -> { pending = 0; return false; });
+        page.addOnLayoutChangeListener((x, a1, a2, a3, a4, a5, a6, a7, a8) -> {
+            if (pending > 0 && x.getHeight() - sc.getHeight() >= pending) {
+                final int y = pending; pending = 0; sc.post(() -> sc.scrollTo(0, y));
+            }
+        });
         if (token != null && tabs != null) {
             LinearLayout nav = new LinearLayout(this); nav.setBackgroundColor(panel()); nav.setElevation(dp(12));
             for (int i = 0; i < tabs.length; i++) {
@@ -223,8 +236,8 @@ public class Base extends Activity {
         TextView brand = new TextView(this); brand.setText("  DH TechPro"); brand.setTextColor(fg()); brand.setTextSize(17);
         brand.setTypeface(font("head.ttf", 700)); head.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
         if (menu != null) {
-            TextView more = new TextView(this); more.setText("\u2630"); more.setTextSize(22); more.setTextColor(fg()); more.setPadding(dp(12), 0, dp(14), 0);
-            more.setOnClickListener(v -> menu.run()); head.addView(more);
+            TextView more = new TextView(this); more.setText(title.equals("Menu") ? "\u2715" : "\u2630"); more.setTextSize(22); more.setTextColor(fg()); more.setPadding(dp(12), 0, dp(14), 0);
+            more.setOnClickListener(v -> { if (title.equals("Menu") && back != null) back.run(); else menu.run(); }); head.addView(more);
         }
         TextView mode = new TextView(this); mode.setText(light() ? "\u263E" : "\u2600"); mode.setTextSize(20); mode.setTextColor(fg());
         mode.setGravity(Gravity.CENTER); mode.setBackground(box(panel(), line())); mode.setContentDescription("Change theme");
