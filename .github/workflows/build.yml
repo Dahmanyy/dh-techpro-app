@@ -52,11 +52,6 @@ jobs:
           cp app/build/outputs/apk/${{ matrix.app }}/release/*.apk "$APK"
           cp app/build/outputs/bundle/${{ matrix.app }}Release/*.aab "$AAB"
           gh release create "${{ matrix.name }}-v$VERSION" "$APK" "$AAB" --title "${{ matrix.title }} v$VERSION" --notes "Signed release"
-          # One-time bridge so already-installed apps (old tag format) can still update
-          TAGS=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
-          if ! echo "$TAGS" | grep -qE '^${{ matrix.app }}-v[0-9]{5,}$'; then
-            gh release create "${{ matrix.app }}-v$CODE" "$APK" --title "${{ matrix.title }} v$VERSION (update for older installs)" --notes "Signed release"
-          fi
         env:
           GH_TOKEN: ${{ github.token }}
       - name: Notify users about the update
