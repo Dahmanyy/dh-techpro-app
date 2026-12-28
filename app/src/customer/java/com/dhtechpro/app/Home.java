@@ -94,7 +94,7 @@ public class Home extends Base {
         String name = prefs().getString("name", "").trim();
         if (name.isEmpty()) name = prefs().getString("email", "").split("@")[0];
         int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
-        text(tr(hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening") + ", " + + name.split(" ")[0] + " \uD83D\uDC4B", 22);
+        text(tr(hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening") + ", " + name.split(" ")[0] + " \uD83D\uDC4B", 22);
         text("Welcome back. What can we fix today?", 15).setTextColor(0xffa3a3a3);
         button("+  New support request", this::newRequest);
 
