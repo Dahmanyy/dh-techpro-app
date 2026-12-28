@@ -10,6 +10,11 @@ import org.json.*;
 public class Home extends Base {
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        if (keptToken != null) {
+            token = keptToken; keptToken = null; home();
+            if ("Settings".equals(keptScreen)) settings(); else if ("Account".equals(keptScreen)) account();
+            return;
+        }
         if (fromGoogle(getIntent())) return;
         String r = prefs().getString("refresh", null);
         if (r == null) { login(); return; }
@@ -89,7 +94,7 @@ public class Home extends Base {
         String name = prefs().getString("name", "").trim();
         if (name.isEmpty()) name = prefs().getString("email", "").split("@")[0];
         int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
-        text((hour < 12 ? "Good morning, " : hour < 18 ? "Good afternoon, " : "Good evening, ") + name.split(" ")[0] + " \uD83D\uDC4B", 22);
+        text(tr(hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening") + ", " + + name.split(" ")[0] + " \uD83D\uDC4B", 22);
         text("Welcome back. What can we fix today?", 15).setTextColor(0xffa3a3a3);
         button("+  New support request", this::newRequest);
 
@@ -269,7 +274,7 @@ public class Home extends Base {
     static final String KOFI = "https://ko-fi.com/dahmany";
     Spinner pick(String label, String... items) {
         text(label, 13); Spinner sp = new Spinner(this, Spinner.MODE_DIALOG);
-        sp.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, items));
+        sp.setAdapter(adapter(items));
         sp.setBackground(box(0x66100818, 0xff5b2a8a)); sp.setMinimumHeight(dp(48)); return add(sp);
     }
     // a field that autofill and keyboard suggestions cannot fill with personal details

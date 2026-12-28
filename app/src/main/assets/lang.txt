@@ -1,78 +1,115 @@
-Home|Accueil|الرئيسية
-My requests|Mes demandes|طلباتي
-Account|Compte|الحساب
-Menu|Menu|القائمة
-Log in|Connexion|تسجيل الدخول
-Sign up|Inscription|إنشاء حساب
-Log out|Déconnexion|تسجيل الخروج
-Email|E-mail|البريد الإلكتروني
-Password|Mot de passe|كلمة المرور
-Confirm password|Confirmer le mot de passe|تأكيد كلمة المرور
-Password (6+ characters)|Mot de passe (6 caractères min.)|كلمة المرور (6 أحرف على الأقل)
-Full name|Nom complet|الاسم الكامل
-Full name *|Nom complet *|الاسم الكامل *
-Phone|Téléphone|الهاتف
-Phone number|Numéro de téléphone|رقم الهاتف
-Phone number *|Numéro de téléphone *|رقم الهاتف *
-Address|Adresse|العنوان
-Continue with Google|Continuer avec Google|المتابعة باستخدام Google
-New here? Create an account|Nouveau ? Créer un compte|جديد؟ أنشئ حساباً
-Forgot password?|Mot de passe oublié ?|نسيت كلمة المرور؟
-Create account|Créer le compte|إنشاء الحساب
-+  New support request|+  Nouvelle demande|+  طلب دعم جديد
-+  New request|+  Nouvelle demande|+  طلب جديد
-requests not delivered yet|demandes pas encore livrées|طلبات لم يتم تسليمها بعد
-Latest request|Dernière demande|آخر طلب
-Latest videos|Dernières vidéos|أحدث الفيديوهات
-Explore|Explorer|استكشف
-Request support|Demande d’assistance|طلب دعم
-Send request|Envoyer la demande|إرسال الطلب
-Device type *|Type d’appareil *|نوع الجهاز *
-Brand|Marque|العلامة التجارية
-Model|Modèle|الطراز
-OS version|Version du système|إصدار النظام
-Describe the problem *|Décrivez le problème *|صف المشكلة *
-Services|Services|الخدمات
-Videos|Vidéos|الفيديوهات
-Our work|Nos réalisations|أعمالنا
-Contact us|Contactez-nous|اتصل بنا
-Settings|Paramètres|الإعدادات
-About the app|À propos|حول التطبيق
-About|À propos|حول
-Report a bug|Signaler un bug|الإبلاغ عن خلل
-Feedback|Avis|ملاحظاتك
-Send|Envoyer|إرسال
-Write your message|Écrivez votre message|اكتب رسالتك
-Save profile|Enregistrer|حفظ الملف
-Change password|Changer le mot de passe|تغيير كلمة المرور
-Change profile picture|Changer la photo|تغيير الصورة
-Language: English|Langue : Français|اللغة: العربية
-Share this app|Partager l’application|شارك التطبيق
-Check for updates|Vérifier les mises à jour|التحقق من التحديثات
-Status|Statut|الحالة
-Problem|Problème|المشكلة
-Timeline|Chronologie|الجدول الزمني
-Payment|Paiement|الدفع
-Requested|Demandé|تاريخ الطلب
-Completed|Terminé|اكتمل
-Delivered|Livré|تم التسليم
-Cancelled|Annulé|ملغى
-Blocked|Bloqué|متوقف
-New|Nouveau|جديد
-In Diagnosis|En diagnostic|قيد الفحص
-Waiting Parts|En attente de pièces|بانتظار القطع
-In Repair|En réparation|قيد الإصلاح
-Testing|En test|قيد الاختبار
-Ready|Prêt|جاهز
-Technician|Technicien|الفني
-Price|Prix|السعر
-Priority|Priorité|الأولوية
-Requests|Demandes|الطلبات
-Bug reports|Bugs et avis|البلاغات
-Bugs|Bugs|الأخطاء
-Save|Enregistrer|حفظ
-Assign to me|M’attribuer|إسناد إليّ
-Final price (TND)|Prix final (TND)|السعر النهائي
-Paid (TND)|Payé (TND)|المدفوع
-Technician status|Statut technicien|حالة الفني
-Payment method|Mode de paiement|طريقة الدفع
+
+Language|Langue|اللغة
+Update available|Mise à jour disponible|يتوفر تحديث
+Update|Mettre à jour|تحديث
+Later|Plus tard|لاحقاً
+You have the latest version|Vous avez la dernière version|لديك أحدث إصدار
+Could not check for updates|Impossible de vérifier les mises à jour|تعذر التحقق من التحديثات
+Downloading the update...|Téléchargement de la mise à jour...|جارٍ تنزيل التحديث...
+Download failed|Échec du téléchargement|فشل التنزيل
+Ticket number copied|Numéro de ticket copié|تم نسخ رقم التذكرة
+Signing in...|Connexion en cours...|جارٍ تسجيل الدخول...
+Log in again|Se reconnecter|سجّل الدخول مجدداً
+Fill in your name, email and a password of 6+ characters|Saisissez nom, e-mail et mot de passe (6+ caractères)|أدخل الاسم والبريد وكلمة مرور من 6 أحرف
+Passwords do not match|Les mots de passe ne correspondent pas|كلمتا المرور غير متطابقتين
+Account created. Check your email and spam folder to confirm.|Compte créé. Confirmez via votre e-mail (voir les spams).|تم إنشاء الحساب. تحقق من بريدك والرسائل غير المرغوبة.
+Reset password|Réinitialiser le mot de passe|إعادة تعيين كلمة المرور
+Send reset link|Envoyer le lien|إرسال رابط التعيين
+Check your email and spam folder.|Vérifiez vos e-mails et les spams.|تحقق من بريدك والرسائل غير المرغوبة.
+Good morning|Bonjour|صباح الخير
+Good afternoon|Bon après-midi|مساء الخير
+Good evening|Bonsoir|مساء الخير
+Welcome|Bienvenue|مرحباً
+Welcome back. What can we fix today?|Content de vous revoir. Que réparons-nous ?|أهلاً بعودتك. ماذا نصلح اليوم؟
+Nothing yet. Your repairs will show here.|Rien pour l’instant. Vos réparations apparaîtront ici.|لا شيء بعد. ستظهر إصلاحاتك هنا.
+Photos and videos of recent builds|Photos et vidéos récentes|صور وفيديوهات لأحدث أعمالنا
+Repair, software and optimization|Réparation, logiciel et optimisation|إصلاح وبرمجيات وتحسين
+Call, email or message us|Appelez ou écrivez-nous|اتصل بنا أو راسلنا
+💡  Tip: back up your files before handing in a device.|💡  Conseil : sauvegardez vos fichiers avant de déposer un appareil.|💡  نصيحة: انسخ ملفاتك احتياطياً قبل تسليم الجهاز.
+Technician: not assigned yet|Technicien : pas encore attribué|الفني: لم يتم التعيين بعد
+not set|non défini|غير محدد
+Paid|Payé|المدفوع
+Method|Mode|الطريقة
+Technician notes|Notes du technicien|ملاحظات الفني
+No notes yet.|Aucune note.|لا توجد ملاحظات بعد.
+Details you sent|Vos informations|التفاصيل التي أرسلتها
+Tap for full details|Touchez pour les détails|اضغط لعرض التفاصيل
+Hardware diagnostics & repair|Diagnostic et réparation matérielle|فحص وإصلاح العتاد
+Software troubleshooting|Dépannage logiciel|حل مشاكل البرمجيات
+System optimization|Optimisation du système|تحسين النظام
+Request this service|Demander ce service|اطلب هذه الخدمة
+☕  Support us on Ko-fi|☕  Soutenez-nous sur Ko-fi|☕  ادعمنا على Ko-fi
+Please add a few details|Ajoutez quelques détails|أضف بعض التفاصيل
+Thank you. Message sent.|Merci. Message envoyé.|شكراً. تم الإرسال.
+DH TechPro helps you request computer repairs, follow their progress and reach our team.|DH TechPro permet de demander des réparations, de les suivre et de joindre l’équipe.|يساعدك DH TechPro على طلب الإصلاح ومتابعته والتواصل مع فريقنا.
+Developer|Développeur|المطور
+Developed by Abderrahmen Benali|Développé par Abderrahmen Benali|تطوير Abderrahmen Benali
+Version|Version|الإصدار
+Tip|Astuce|نصيحة
+Press and hold a request to copy its ticket number.|Appui long sur une demande pour copier son numéro.|اضغط مطولاً على الطلب لنسخ رقمه.
+Visit our website|Visiter notre site|زر موقعنا
+Open our YouTube channel|Ouvrir notre chaîne YouTube|افتح قناتنا على يوتيوب
+Videos couldn't load here. Tap to open our YouTube channel.|Vidéos indisponibles. Touchez pour ouvrir la chaîne.|تعذر تحميل الفيديوهات. اضغط لفتح القناة.
+Profile|Profil|الملف الشخصي
+Saved|Enregistré|تم الحفظ
+New password (8+ characters)|Nouveau mot de passe (8+ caractères)|كلمة مرور جديدة (8 أحرف على الأقل)
+Use at least 8 characters|Au moins 8 caractères|استخدم 8 أحرف على الأقل
+Password changed|Mot de passe modifié|تم تغيير كلمة المرور
+Could not use that picture|Image inutilisable|تعذر استخدام الصورة
+Theme: Bright|Thème : clair|المظهر: فاتح
+Theme: Dark|Thème : sombre|المظهر: داكن
+Tap to switch to dark|Touchez pour passer au sombre|اضغط للمظهر الداكن
+Tap to switch to bright|Touchez pour passer au clair|اضغط للمظهر الفاتح
+Select device type|Choisir le type|اختر نوع الجهاز
+Desktop|PC de bureau|حاسوب مكتبي
+Laptop|PC portable|حاسوب محمول
+All-in-One|Tout-en-un|حاسوب متكامل
+Tablet|Tablette|جهاز لوحي
+Server|Serveur|خادم
+Other|Autre|أخرى
+Fill in the fields marked *|Remplissez les champs avec *|املأ الحقول المعلمة بـ *
+Request sent. Check your email and spam folder.|Demande envoyée. Vérifiez vos e-mails et spams.|تم إرسال الطلب. تحقق من بريدك.
+▶  Watch video|▶  Voir la vidéo|▶  شاهد الفيديو
+No app can open this|Aucune application ne peut ouvrir ceci|لا يوجد تطبيق لفتح هذا
+Contact DH TechPro|Contacter DH TechPro|اتصل بـ DH TechPro
+We're here to help with all your tech needs.|Nous vous aidons pour tous vos besoins techniques.|نحن هنا لمساعدتك في كل احتياجاتك التقنية.
+No requests yet.|Aucune demande.|لا توجد طلبات بعد.
+Technician login|Connexion technicien|دخول الفني
+Technician UUID|UUID du technicien|معرّف الفني
+Wrong email or UUID|E-mail ou UUID incorrect|بريد أو معرّف خاطئ
+Search ticket, email or phone|Ticket, e-mail ou téléphone|ابحث
+Filter|Filtre|تصفية
+All|Tout|الكل
+Mine|Les miennes|طلباتي
+In progress|En cours|قيد التنفيذ
+Sort: Newest first|Tri : plus récentes|الأحدث أولاً
+Sort: Oldest first|Tri : plus anciennes|الأقدم أولاً
+Sort: Priority|Tri : priorité|حسب الأولوية
+open|ouvertes|مفتوحة
+urgent|urgentes|عاجلة
+ready|prêtes|جاهزة
+New request received|Nouvelle demande reçue|وصل طلب جديد
+No requests match.|Aucune demande trouvée.|لا توجد نتائج.
+* Priority|* Priorité|* الأولوية
+Device and contact|Appareil et contact|الجهاز والتواصل
+Not provided|Non fourni|غير متوفر
+Dates|Dates|التواريخ
+Assigned|Attribué à|مسند إلى
+Assigned to you|Attribuée à vous|تم إسناده إليك
+No Show|Absent|لم يحضر
+Low|Basse|منخفضة
+Normal|Normale|عادية
+High|Haute|عالية
+Urgent|Urgente|عاجلة
+Accepted|Acceptée|مقبول
+Working|En cours|قيد العمل
+Waiting Approval|En attente d’accord|بانتظار الموافقة
+Cash|Espèces|نقداً
+Card|Carte|بطاقة
+Bank Transfer|Virement|تحويل بنكي
+Technician notes (sent to customer)|Notes (envoyées au client)|ملاحظات (ترسل للعميل)
+Not saved|Non enregistré|لم يتم الحفظ
+●  Bugs|●  Bugs|●  الأخطاء
+●  Feedback|●  Avis|●  الملاحظات
+Log in first|Connectez-vous d’abord|سجّل الدخول أولاً
+Feedback / Bug reports|Avis / Bugs|الملاحظات / الأخطاء

@@ -22,7 +22,7 @@ public class Base extends Activity {
 
     Runnable menu; java.util.Map<String, String[]> words;
     int lang() { return getSharedPreferences("ui", MODE_PRIVATE).getInt("lang", 0); }
-    void nextLang(int count) { getSharedPreferences("ui", MODE_PRIVATE).edit().putInt("lang", (lang() + 1) % count).apply(); recreate(); }
+    void nextLang(int count) { getSharedPreferences("ui", MODE_PRIVATE).edit().putInt("lang", (lang() + 1) % count).apply(); restart(); }
     String tr(String s) {
         if (lang() == 0 || s == null) return s;
         if (words == null) {
@@ -44,9 +44,36 @@ public class Base extends Activity {
         }
         return out.substring(0, out.length() - 1);
     }
+    static String keptToken, keptScreen;
+    void restart() { keptToken = token; keptScreen = current; recreate(); }
+    // popups drawn with the app's own colors, in dark and bright
+    void popup(String title, String[] options, Runnable[] actions) {
+        android.app.Dialog d = new android.app.Dialog(this);
+        d.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
+        LinearLayout box = new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL); box.setPadding(dp(22), dp(20), dp(22), dp(22));
+        box.setBackground(box(panel() | 0xff000000, 0xff8a05ff));
+        box.setLayoutDirection(lang() == 2 ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
+        TextView t = new TextView(this); t.setText(tr(title)); t.setTextColor(fg()); t.setTextSize(20); t.setTypeface(font("head.ttf", 700)); box.addView(t);
+        for (int i = 0; i < options.length; i++) {
+            final int n = i; Button b = new Button(this); b.setText(tr(options[i])); b.setAllCaps(false); b.setStateListAnimator(null);
+            b.setTextColor(fg()); b.setTypeface(font("mono.ttf", 500)); b.setBackground(box(panel() | 0xff000000, line()));
+            b.setOnClickListener(v -> { d.dismiss(); actions[n].run(); });
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2); p.topMargin = dp(10); box.addView(b, p);
+        }
+        d.setContentView(box, new ViewGroup.LayoutParams(dp(300), -2));
+        d.getWindow().setBackgroundDrawable(new ColorDrawable(0)); d.show();
+    }
     void chooseLang(String... names) {
-        new android.app.AlertDialog.Builder(this).setTitle("Language").setSingleChoiceItems(names, lang(), (d, i) -> {
-            d.dismiss(); getSharedPreferences("ui", MODE_PRIVATE).edit().putInt("lang", i).apply(); recreate(); }).show();
+        Runnable[] actions = new Runnable[names.length];
+        for (int i = 0; i < names.length; i++) { final int n = i; actions[i] = () -> {
+            getSharedPreferences("ui", MODE_PRIVATE).edit().putInt("lang", n).apply(); restart(); }; }
+        popup("Language", names, actions);
+    }
+    ArrayAdapter<String> adapter(String[] items) {
+        return new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, items) {
+            @Override public View getView(int i, View v, ViewGroup p) { TextView t = (TextView) super.getView(i, v, p); t.setText(tr(getItem(i))); return t; }
+            @Override public View getDropDownView(int i, View v, ViewGroup p) { TextView t = (TextView) super.getDropDownView(i, v, p); t.setText(tr(getItem(i))); return t; }
+        };
     }
     void share() {
         startActivity(android.content.Intent.createChooser(new android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
@@ -66,8 +93,7 @@ public class Base extends Activity {
                     org.json.JSONArray files = r.getJSONArray("assets");
                     for (int k = 0; k < files.length(); k++) {
                         String url = files.getJSONObject(k).getString("browser_download_url");
-                        if (url.endsWith(".apk")) { runOnUiThread(() -> new android.app.AlertDialog.Builder(this).setTitle("Update available")
-                            .setMessage(tag).setPositiveButton("Update", (d, w) -> download(url)).setNegativeButton("Later", null).show()); return; }
+                        if (url.endsWith(".apk")) { runOnUiThread(() -> popup("Update available", new String[]{"Update", "Later"}, new Runnable[]{() -> download(url), () -> {}})); return; }
                     }
                 }
                 if (asked) runOnUiThread(() -> toast("You have the latest version"));
@@ -145,7 +171,7 @@ public class Base extends Activity {
     int fg() { return light() ? 0xff14101c : 0xffffffff; }
     int panel() { return light() ? 0xffffffff : 0xf2211b2e; }
     int line() { return light() ? 0xffddd6ee : 0xff453862; }
-    void toggleTheme() { getSharedPreferences("ui", MODE_PRIVATE).edit().putBoolean("light", !light()).apply(); recreate(); }
+    void toggleTheme() { getSharedPreferences("ui", MODE_PRIVATE).edit().putBoolean("light", !light()).apply(); restart(); }
     @Override protected void onCreate(android.os.Bundle b) {
         setTheme(light() ? android.R.style.Theme_Material_Light_NoActionBar : android.R.style.Theme_Material_NoActionBar);
         super.onCreate(b);
@@ -236,7 +262,15 @@ public class Base extends Activity {
         head.addView(logo, new LinearLayout.LayoutParams(dp(38), dp(36)));
         TextView brand = new TextView(this); brand.setText("  DH TechPro"); brand.setTextColor(fg()); brand.setTextSize(17);
         brand.setTypeface(font("head.ttf", 700)); head.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
-        if (menu != null) {
+        boolean out = BuildConfig.FLAVOR.equals("technician") ? !prefs().contains("uuid") : token == null;
+        if (out) {
+            TextView globe = new TextView(this); globe.setText("\uD83C\uDF10"); globe.setTextSize(20); globe.setGravity(Gravity.CENTER);
+            globe.setBackground(box(panel(), line())); globe.setContentDescription("Language");
+            globe.setOnClickListener(v -> { if (BuildConfig.FLAVOR.equals("technician")) chooseLang("English", "Fran\u00e7ais");
+                else chooseLang("English", "Fran\u00e7ais", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"); });
+            LinearLayout.LayoutParams g = new LinearLayout.LayoutParams(dp(42), dp(42)); g.setMarginEnd(dp(8)); head.addView(globe, g);
+        }
+        if (menu != null && !out) {
             TextView more = new TextView(this); more.setText(title.equals("Menu") ? "\u2715" : "\u2630"); more.setTextSize(22); more.setTextColor(fg()); more.setPadding(dp(12), 0, dp(14), 0);
             more.setOnClickListener(v -> { if (title.equals("Menu") && back != null) back.run(); else menu.run(); }); head.addView(more);
         }
