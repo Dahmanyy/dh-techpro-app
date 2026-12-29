@@ -60,3 +60,9 @@ jobs:
         env:
           URL: ${{ secrets.PUSH_URL }}
           SECRET: ${{ secrets.PUSH_SECRET }}
+      - name: Notify users
+        run: |
+          pip install google-auth requests
+          python notify-release.py customer
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
