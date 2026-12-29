@@ -1,0 +1,172 @@
+
+Language|Langue|اللغة
+Update available|Mise à jour disponible|يتوفر تحديث
+Update|Mettre à jour|تحديث
+Later|Plus tard|لاحقاً
+You have the latest version|Vous avez la dernière version|لديك أحدث إصدار
+Could not check for updates|Impossible de vérifier les mises à jour|تعذر التحقق من التحديثات
+Downloading the update...|Téléchargement de la mise à jour...|جارٍ تنزيل التحديث...
+Download failed|Échec du téléchargement|فشل التنزيل
+Ticket number copied|Numéro de ticket copié|تم نسخ رقم التذكرة
+Signing in...|Connexion en cours...|جارٍ تسجيل الدخول...
+Log in again|Se reconnecter|سجّل الدخول مجدداً
+Fill in your name, email and a password of 6+ characters|Saisissez nom, e-mail et mot de passe (6+ caractères)|أدخل الاسم والبريد وكلمة مرور من 6 أحرف
+Passwords do not match|Les mots de passe ne correspondent pas|كلمتا المرور غير متطابقتين
+Account created. Check your email and spam folder to confirm.|Compte créé. Confirmez via votre e-mail (voir les spams).|تم إنشاء الحساب. تحقق من بريدك والرسائل غير المرغوبة.
+Reset password|Réinitialiser le mot de passe|إعادة تعيين كلمة المرور
+Send reset link|Envoyer le lien|إرسال رابط التعيين
+Check your email and spam folder.|Vérifiez vos e-mails et les spams.|تحقق من بريدك والرسائل غير المرغوبة.
+Good morning|Bonjour|صباح الخير
+Good afternoon|Bon après-midi|مساء الخير
+Good evening|Bonsoir|مساء الخير
+Welcome|Bienvenue|مرحباً
+Welcome back. What can we fix today?|Content de vous revoir. Que réparons-nous ?|أهلاً بعودتك. ماذا نصلح اليوم؟
+Nothing yet. Your repairs will show here.|Rien pour l’instant. Vos réparations apparaîtront ici.|لا شيء بعد. ستظهر إصلاحاتك هنا.
+Photos and videos of recent builds|Photos et vidéos récentes|صور وفيديوهات لأحدث أعمالنا
+Repair, software and optimization|Réparation, logiciel et optimisation|إصلاح وبرمجيات وتحسين
+Call, email or message us|Appelez ou écrivez-nous|اتصل بنا أو راسلنا
+💡  Tip: back up your files before handing in a device.|💡  Conseil : sauvegardez vos fichiers avant de déposer un appareil.|💡  نصيحة: انسخ ملفاتك احتياطياً قبل تسليم الجهاز.
+Technician: not assigned yet|Technicien : pas encore attribué|الفني: لم يتم التعيين بعد
+not set|non défini|غير محدد
+Paid|Payé|المدفوع
+Method|Mode|الطريقة
+Technician notes|Notes du technicien|ملاحظات الفني
+No notes yet.|Aucune note.|لا توجد ملاحظات بعد.
+Details you sent|Vos informations|التفاصيل التي أرسلتها
+Tap for full details|Touchez pour les détails|اضغط لعرض التفاصيل
+Hardware diagnostics & repair|Diagnostic et réparation matérielle|فحص وإصلاح العتاد
+Software troubleshooting|Dépannage logiciel|حل مشاكل البرمجيات
+System optimization|Optimisation du système|تحسين النظام
+Request this service|Demander ce service|اطلب هذه الخدمة
+☕  Support us on Ko-fi|☕  Soutenez-nous sur Ko-fi|☕  ادعمنا على Ko-fi
+Please add a few details|Ajoutez quelques détails|أضف بعض التفاصيل
+Thank you. Message sent.|Merci. Message envoyé.|شكراً. تم الإرسال.
+DH TechPro helps you request computer repairs, follow their progress and reach our team.|DH TechPro permet de demander des réparations, de les suivre et de joindre l’équipe.|يساعدك DH TechPro على طلب الإصلاح ومتابعته والتواصل مع فريقنا.
+Developer|Développeur|المطور
+Developed by Abderrahmen Benali|Développé par Abderrahmen Benali|تطوير Abderrahmen Benali
+Version|Version|الإصدار
+Tip|Astuce|نصيحة
+Press and hold a request to copy its ticket number.|Appui long sur une demande pour copier son numéro.|اضغط مطولاً على الطلب لنسخ رقمه.
+Visit our website|Visiter notre site|زر موقعنا
+Open our YouTube channel|Ouvrir notre chaîne YouTube|افتح قناتنا على يوتيوب
+Videos couldn't load here. Tap to open our YouTube channel.|Vidéos indisponibles. Touchez pour ouvrir la chaîne.|تعذر تحميل الفيديوهات. اضغط لفتح القناة.
+Profile|Profil|الملف الشخصي
+Saved|Enregistré|تم الحفظ
+New password (8+ characters)|Nouveau mot de passe (8+ caractères)|كلمة مرور جديدة (8 أحرف على الأقل)
+Use at least 8 characters|Au moins 8 caractères|استخدم 8 أحرف على الأقل
+Password changed|Mot de passe modifié|تم تغيير كلمة المرور
+Could not use that picture|Image inutilisable|تعذر استخدام الصورة
+Theme: Bright|Thème : clair|المظهر: فاتح
+Theme: Dark|Thème : sombre|المظهر: داكن
+Tap to switch to dark|Touchez pour passer au sombre|اضغط للمظهر الداكن
+Tap to switch to bright|Touchez pour passer au clair|اضغط للمظهر الفاتح
+Select device type|Choisir le type|اختر نوع الجهاز
+Desktop|PC de bureau|حاسوب مكتبي
+Laptop|PC portable|حاسوب محمول
+All-in-One|Tout-en-un|حاسوب متكامل
+Tablet|Tablette|جهاز لوحي
+Server|Serveur|خادم
+Other|Autre|أخرى
+Fill in the fields marked *|Remplissez les champs avec *|املأ الحقول المعلمة بـ *
+Request sent. Check your email and spam folder.|Demande envoyée. Vérifiez vos e-mails et spams.|تم إرسال الطلب. تحقق من بريدك.
+▶  Watch video|▶  Voir la vidéo|▶  شاهد الفيديو
+No app can open this|Aucune application ne peut ouvrir ceci|لا يوجد تطبيق لفتح هذا
+Contact DH TechPro|Contacter DH TechPro|اتصل بـ DH TechPro
+We're here to help with all your tech needs.|Nous vous aidons pour tous vos besoins techniques.|نحن هنا لمساعدتك في كل احتياجاتك التقنية.
+No requests yet.|Aucune demande.|لا توجد طلبات بعد.
+Technician login|Connexion technicien|دخول الفني
+Technician UUID|UUID du technicien|معرّف الفني
+Wrong email or UUID|E-mail ou UUID incorrect|بريد أو معرّف خاطئ
+Search ticket, email or phone|Ticket, e-mail ou téléphone|ابحث
+Filter|Filtre|تصفية
+All|Tout|الكل
+Mine|Les miennes|طلباتي
+In progress|En cours|قيد التنفيذ
+Sort: Newest first|Tri : plus récentes|الأحدث أولاً
+Sort: Oldest first|Tri : plus anciennes|الأقدم أولاً
+Sort: Priority|Tri : priorité|حسب الأولوية
+open|ouvertes|مفتوحة
+urgent|urgentes|عاجلة
+ready|prêtes|جاهزة
+New request received|Nouvelle demande reçue|وصل طلب جديد
+No requests match.|Aucune demande trouvée.|لا توجد نتائج.
+* Priority|* Priorité|* الأولوية
+Device and contact|Appareil et contact|الجهاز والتواصل
+Not provided|Non fourni|غير متوفر
+Dates|Dates|التواريخ
+Assigned|Attribué à|مسند إلى
+Assigned to you|Attribuée à vous|تم إسناده إليك
+No Show|Absent|لم يحضر
+Low|Basse|منخفضة
+Normal|Normale|عادية
+High|Haute|عالية
+Urgent|Urgente|عاجلة
+Accepted|Acceptée|مقبول
+Working|En cours|قيد العمل
+Waiting Approval|En attente d’accord|بانتظار الموافقة
+Cash|Espèces|نقداً
+Card|Carte|بطاقة
+Bank Transfer|Virement|تحويل بنكي
+Technician notes (sent to customer)|Notes (envoyées au client)|ملاحظات (ترسل للعميل)
+Not saved|Non enregistré|لم يتم الحفظ
+●  Bugs|●  Bugs|●  الأخطاء
+●  Feedback|●  Avis|●  الملاحظات
+Log in first|Connectez-vous d’abord|سجّل الدخول أولاً
+Feedback / Bug reports|Avis / Bugs|الملاحظات / الأخطاء
+About|À propos|حول
+Check for updates|Vérifier les mises à jour|التحقق من التحديثات
+Email|E-mail|البريد الإلكتروني
+Log in|Connexion|تسجيل الدخول
+Log out|Déconnexion|تسجيل الخروج
+Menu|Menu|القائمة
+Problem|Problème|المشكلة
+Save|Enregistrer|حفظ
+Share this app|Partager l'app|شارك التطبيق
++  New request|+  Nouvelle demande|+  طلب جديد
++  New support request|+  Nouvelle demande d'assistance|+  طلب دعم جديد
+About the app|À propos de l'app|حول التطبيق
+Account|Compte|الحساب
+Address|Adresse|العنوان
+Change password|Changer le mot de passe|تغيير كلمة المرور
+Change profile picture|Changer la photo de profil|تغيير صورة الملف الشخصي
+Client |Client |العميل 
+Confirm password|Confirmer le mot de passe|تأكيد كلمة المرور
+Contact us|Contactez-nous|تواصل معنا
+Continue with Google|Continuer avec Google|المتابعة عبر Google
+Create account|Créer un compte|إنشاء حساب
+DH TechPro|DH TechPro|DH TechPro
+Describe the problem *|Décrivez le problème *|صف المشكلة *
+Donations are coming soon|Les dons arrivent bientôt|التبرعات قريباً
+Explore|Explorer|استكشف
+Feedback|Avis|الملاحظات
+Forgot password?|Mot de passe oublié ?|نسيت كلمة المرور؟
+Full name|Nom complet|الاسم الكامل
+Full name *|Nom complet *|الاسم الكامل *
+Home|Accueil|الرئيسية
+Latest request|Dernière demande|آخر طلب
+Latest videos|Dernières vidéos|أحدث الفيديوهات
+My requests|Mes demandes|طلباتي
+New here? Create an account|Nouveau ici ? Créez un compte|جديد هنا؟ أنشئ حساباً
+Our work|Nos réalisations|أعمالنا
+Password|Mot de passe|كلمة المرور
+Password (6+ characters)|Mot de passe (6+ caractères)|كلمة مرور (6 أحرف على الأقل)
+Payment|Paiement|الدفع
+Phone|Téléphone|الهاتف
+Phone number|Numéro de téléphone|رقم الهاتف
+Phone number *|Numéro de téléphone *|رقم الهاتف *
+Price: |Prix : |السعر: 
+Report a bug|Signaler un bug|الإبلاغ عن خطأ
+Request support|Demander une assistance|طلب الدعم
+Save profile|Enregistrer le profil|حفظ الملف الشخصي
+Send|Envoyer|إرسال
+Send request|Envoyer la demande|إرسال الطلب
+Services|Services|الخدمات
+Settings|Paramètres|الإعدادات
+Status|Statut|الحالة
+Timeline|Chronologie|الجدول الزمني
+Videos|Vidéos|الفيديوهات
+Write your message|Écrivez votre message|اكتب رسالتك
+requests not delivered yet|demandes pas encore livrées|طلبات لم يتم تسليمها بعد
+
+request not delivered|demande non livrée|طلب لم يُسلّم
+requests not delivered|demandes non livrées|طلبات لم تُسلّم
