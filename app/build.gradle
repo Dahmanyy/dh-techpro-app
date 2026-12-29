@@ -17,11 +17,11 @@ android {
     buildFeatures { buildConfig true }
     flavorDimensions "who"
     productFlavors {
-        customer {
-            applicationIdSuffix ".customer"
-            buildConfigField "String", "TAG_PREFIX", '"DH-TechPro-v"'
-            resValue "string", "app_name", "DH TechPro"
-            buildConfigField "String", "START", '"https://dahmanytechpro.kesug.com/"'
+        technician {
+            applicationIdSuffix ".technician"
+            buildConfigField "String", "TAG_PREFIX", '"DH-Technicians-v"'
+            resValue "string", "app_name", "DH Technicians"
+            buildConfigField "String", "START", '"https://dahmanytechpro.kesug.com/technician-login"'
         }
     }
 }

@@ -122,51 +122,12 @@ Menu|Menu|القائمة
 Problem|Problème|المشكلة
 Save|Enregistrer|حفظ
 Share this app|Partager l'app|شارك التطبيق
-+  New request|+  Nouvelle demande|+  طلب جديد
-+  New support request|+  Nouvelle demande d'assistance|+  طلب دعم جديد
-About the app|À propos de l'app|حول التطبيق
-Account|Compte|الحساب
-Address|Adresse|العنوان
-Change password|Changer le mot de passe|تغيير كلمة المرور
-Change profile picture|Changer la photo de profil|تغيير صورة الملف الشخصي
-Client |Client |العميل 
-Confirm password|Confirmer le mot de passe|تأكيد كلمة المرور
-Contact us|Contactez-nous|تواصل معنا
-Continue with Google|Continuer avec Google|المتابعة عبر Google
-Create account|Créer un compte|إنشاء حساب
-DH TechPro|DH TechPro|DH TechPro
-Describe the problem *|Décrivez le problème *|صف المشكلة *
-Donations are coming soon|Les dons arrivent bientôt|التبرعات قريباً
-Explore|Explorer|استكشف
-Feedback|Avis|الملاحظات
-Forgot password?|Mot de passe oublié ?|نسيت كلمة المرور؟
-Full name|Nom complet|الاسم الكامل
-Full name *|Nom complet *|الاسم الكامل *
-Home|Accueil|الرئيسية
-Latest request|Dernière demande|آخر طلب
-Latest videos|Dernières vidéos|أحدث الفيديوهات
-My requests|Mes demandes|طلباتي
-New here? Create an account|Nouveau ici ? Créez un compte|جديد هنا؟ أنشئ حساباً
-Our work|Nos réalisations|أعمالنا
-Password|Mot de passe|كلمة المرور
-Password (6+ characters)|Mot de passe (6+ caractères)|كلمة مرور (6 أحرف على الأقل)
-Payment|Paiement|الدفع
-Phone|Téléphone|الهاتف
-Phone number|Numéro de téléphone|رقم الهاتف
-Phone number *|Numéro de téléphone *|رقم الهاتف *
-Price: |Prix : |السعر: 
-Report a bug|Signaler un bug|الإبلاغ عن خطأ
-Request support|Demander une assistance|طلب الدعم
-Save profile|Enregistrer le profil|حفظ الملف الشخصي
-Send|Envoyer|إرسال
-Send request|Envoyer la demande|إرسال الطلب
-Services|Services|الخدمات
-Settings|Paramètres|الإعدادات
-Status|Statut|الحالة
-Timeline|Chronologie|الجدول الزمني
-Videos|Vidéos|الفيديوهات
-Write your message|Écrivez votre message|اكتب رسالتك
-requests not delivered yet|demandes pas encore livrées|طلبات لم يتم تسليمها بعد
+Assign to me|M'assigner|إسناد لي
+DH Technicians |DH Technicians |DH Technicians 
+Final price (TND)|Prix final (TND)|السعر النهائي (دينار)
+Paid (TND)|Payé (TND)|المدفوع (دينار)
+Requests|Demandes|الطلبات
+Technician|Technicien|الفني
 
 request not delivered|demande non livrée|طلب لم يُسلّم
 requests not delivered|demandes non livrées|طلبات لم تُسلّم
