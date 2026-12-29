@@ -175,6 +175,7 @@ public class Base extends Activity {
     @Override protected void onCreate(android.os.Bundle b) {
         setTheme(light() ? android.R.style.Theme_Material_Light_NoActionBar : android.R.style.Theme_Material_NoActionBar);
         super.onCreate(b);
+        if (b == null) announce = true;
         Notify.setup(this);
         getWindow().getDecorView().setLayoutDirection(lang() == 2 ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
         if (!checked) { checked = true; update(false); }
@@ -206,16 +207,77 @@ public class Base extends Activity {
         public int getOpacity() { return PixelFormat.OPAQUE; }
     }
     ScrollView scroller; String current; int pending;
+    Runnable reload; TextView heading; FrameLayout frame; static boolean announce = true; long splashUntil;
+
+    // swipe down at the top of a screen to reload it
+    class PullScroll extends ScrollView {
+        float x0, y0; boolean armed, pulling; ProgressBar spin;
+        PullScroll() { super(Base.this); }
+        @Override public boolean dispatchTouchEvent(MotionEvent e) {
+            float dy = e.getRawY() - y0;
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    x0 = e.getRawX(); y0 = e.getRawY(); pulling = false; armed = reload != null && getScrollY() == 0;
+                    boolean used = super.dispatchTouchEvent(e); return used || armed;
+                case MotionEvent.ACTION_MOVE:
+                    if (armed && !pulling && dy > dp(16) && dy > 2 * Math.abs(e.getRawX() - x0)) {
+                        pulling = true;
+                        MotionEvent stop = MotionEvent.obtain(e); stop.setAction(MotionEvent.ACTION_CANCEL);
+                        super.dispatchTouchEvent(stop); stop.recycle();
+                        spin = new ProgressBar(Base.this); spin.setIndeterminateTintList(ColorStateList.valueOf(0xff8a05ff));
+                        frame.addView(spin, new FrameLayout.LayoutParams(dp(36), dp(36), Gravity.TOP | Gravity.CENTER_HORIZONTAL));
+                    }
+                    if (pulling) { float p = Math.max(0, Math.min(dy / 2, dp(80))); spin.setTranslationY(p); spin.setAlpha(p / dp(60)); return true; }
+                    break;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    if (pulling) {
+                        pulling = false; final View s = spin;
+                        boolean go = e.getActionMasked() == MotionEvent.ACTION_UP && dy > dp(120);
+                        s.postDelayed(() -> frame.removeView(s), go ? 700 : 0);
+                        if (go && reload != null) { performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); announce = true; reload.run(); }
+                        return true;
+                    }
+            }
+            return super.dispatchTouchEvent(e);
+        }
+    }
+
+    // small card that slides in beside the screen title, stays 5 seconds
+    void notice(int count) {
+        if (!announce) return;
+        announce = false;
+        if (count < 1) return;
+        final FrameLayout host = frame; final View title = heading;
+        host.postDelayed(() -> {
+            if (frame != host || isFinishing()) return;
+            LinearLayout card = new LinearLayout(this); card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setPadding(dp(12), 0, 0, 0); card.setElevation(dp(8)); card.setBackground(box(panel() | 0xff000000, 0xff8a05ff));
+            TextView t = new TextView(this); t.setText(count + " " + tr(count == 1 ? "request not delivered" : "requests not delivered"));
+            t.setTextColor(fg()); t.setTextSize(12); t.setTypeface(font("mono.ttf", 500)); t.setMaxWidth(dp(170)); card.addView(t);
+            TextView x = new TextView(this); x.setText("\u2715"); x.setTextColor(0xff9d4dff); x.setTextSize(16); x.setGravity(Gravity.CENTER);
+            x.setContentDescription("Close"); card.addView(x, new LinearLayout.LayoutParams(dp(40), dp(44)));
+            int[] a = new int[2], b = new int[2]; title.getLocationInWindow(a); host.getLocationInWindow(b);
+            FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
+            p.topMargin = Math.max(0, a[1] - b[1] - host.getPaddingTop() + (title.getHeight() - dp(44)) / 2);
+            p.setMarginEnd(dp(12)); host.addView(card, p);
+            float away = lang() == 2 ? -dp(300) : dp(300);
+            card.setTranslationX(away); card.animate().translationX(0).setDuration(350).start();
+            Runnable close = () -> card.animate().translationX(away).setDuration(300).withEndAction(() -> host.removeView(card)).start();
+            x.setOnClickListener(v -> close.run());
+            card.postDelayed(close, 5000);
+        }, Math.max(550, splashUntil - System.currentTimeMillis()));
+    }
     final java.util.Map<String, Integer> places = new java.util.HashMap<>();
     void screen(String title, Runnable onBack) {
         if (scroller != null && pending == 0) places.put(current, scroller.getScrollY());
         current = title;
         boolean list = java.util.Arrays.asList("Home", "Requests", "My requests", "Menu", "Services").contains(title);
         pending = list && places.containsKey(title) ? places.get(title) : 0;
-        back = onBack; busy = 0;
+        back = onBack; busy = 0; reload = null;
         getWindow().setStatusBarColor(light() ? 0xfff7f6fb : Color.BLACK); getWindow().setNavigationBarColor(Color.BLACK);
         getWindow().getDecorView().setSystemUiVisibility(light() ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0);
-        FrameLayout root = new FrameLayout(this);
+        FrameLayout root = new FrameLayout(this); frame = root;
         final View[] dock = {null};
         root.setOnApplyWindowInsetsListener((v, in) -> {
             int low = in.getSystemWindowInsetBottom();
@@ -233,7 +295,7 @@ public class Base extends Activity {
         bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         bar.setIndeterminate(true); bar.setIndeterminateTintList(ColorStateList.valueOf(0xff8a05ff)); bar.setVisibility(View.INVISIBLE);
         col.addView(bar, new LinearLayout.LayoutParams(-1, dp(4)));
-        ScrollView sc = new ScrollView(this); col.addView(sc, new LinearLayout.LayoutParams(-1, 0, 1));
+        ScrollView sc = new PullScroll(); col.addView(sc, new LinearLayout.LayoutParams(-1, 0, 1));
         page = new LinearLayout(this); page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(dp(18), dp(14), dp(18), dp(32)); sc.addView(page);
         scroller = sc;
@@ -264,7 +326,8 @@ public class Base extends Activity {
         brand.setTypeface(font("head.ttf", 700)); head.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
         boolean out = BuildConfig.FLAVOR.equals("technician") ? !prefs().contains("uuid") : token == null;
         if (out) {
-            TextView globe = new TextView(this); globe.setText("\uD83C\uDF10"); globe.setTextSize(20); globe.setGravity(Gravity.CENTER);
+            ImageView globe = new ImageView(this); globe.setImageResource(R.drawable.i_globe); globe.setColorFilter(0xff9d4dff);
+            globe.setPadding(dp(10), dp(10), dp(10), dp(10));
             globe.setBackground(box(panel(), line())); globe.setContentDescription("Language");
             globe.setOnClickListener(v -> { if (BuildConfig.FLAVOR.equals("technician")) chooseLang("English", "Fran\u00e7ais");
                 else chooseLang("English", "Fran\u00e7ais", "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"); });
@@ -278,9 +341,9 @@ public class Base extends Activity {
         mode.setGravity(Gravity.CENTER); mode.setBackground(box(panel(), line())); mode.setContentDescription("Change theme");
         mode.setOnClickListener(v -> toggleTheme()); head.addView(mode, new LinearLayout.LayoutParams(dp(42), dp(42)));
         page.addView(head);
-        text(title.equals("Home") ? "DH TechPro" : title, 28);
+        heading = text(title.equals("Home") ? "DH TechPro" : title, 28);
         if (!splashed) {
-            splashed = true;
+            splashed = true; splashUntil = System.currentTimeMillis() + 1300;
             FrameLayout cover = new FrameLayout(this); cover.setBackgroundColor(Color.BLACK); cover.setClickable(true);
             ImageView big = new ImageView(this); big.setImageResource(R.drawable.mark);
             cover.addView(big, new FrameLayout.LayoutParams(dp(120), dp(120), Gravity.CENTER)); root.addView(cover);

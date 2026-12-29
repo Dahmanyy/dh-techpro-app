@@ -41,7 +41,7 @@ public class Home extends Base {
             JSONArray a = new JSONArray(r); if (a.length() > 0) details(a.getJSONObject(0)); });
     }
     void brand(String title) {
-        token = null; screen(title, null);
+        token = null; announce = true; screen(title, null);
         page.removeViewAt(page.getChildCount() - 1);
         android.widget.ImageView logo = new ImageView(this); logo.setImageResource(R.drawable.mark);
         page.addView(logo, new android.widget.LinearLayout.LayoutParams(-1, dp(130)));
@@ -87,10 +87,11 @@ public class Home extends Base {
         tabs = new String[]{"Home", "My requests", "Account", "Menu"};
         tabRuns = new Runnable[]{this::home, this::requests, this::account, this::menu};
         screen("Home", null);
+        reload = this::home;
         android.widget.TextView count = text("\u2013", 72); count.setTextColor(0xff9d4dff);
         text("requests not delivered yet", 14).setTextColor(0xffa3a3a3);
         run(() -> http("GET", "/rest/v1/service_requests?select=id&status=not.in.(Delivered,Cancelled,%22No%20Show%22)", null),
-            r -> count.setText(String.valueOf(new JSONArray(r).length())));
+            r -> { int n = new JSONArray(r).length(); count.setText(String.valueOf(n)); if ("Home".equals(current)) notice(n); });
         String name = prefs().getString("name", "").trim();
         if (name.isEmpty()) name = prefs().getString("email", "").split("@")[0];
         int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
@@ -126,6 +127,8 @@ public class Home extends Base {
     }
     void details(JSONObject o) {
         screen(s(o, "ticket_number"), this::requests);
+        reload = () -> run(() -> http("GET", "/rest/v1/service_requests?select=*&id=eq." + o.optLong("id"), null), r -> {
+            JSONArray a = new JSONArray(r); if (a.length() > 0) details(a.getJSONObject(0)); });
         section("Status"); text(s(o, "status"), 22);
         TextView who = text("Technician: not assigned yet", 15);
         run(() -> http("POST", "/rest/v1/rpc/my_technician_names", "{}"), r -> {
@@ -184,7 +187,7 @@ public class Home extends Base {
         button("Visit our website", () -> open(SITE));
     }
     void videos() {
-        screen("Videos", this::menu); latest();
+        screen("Videos", this::menu); latest(); reload = this::videos;
         button("Open our YouTube channel", () -> open("https://www.youtube.com/@dahmany-1"));
     }
     void latest() {
@@ -364,6 +367,7 @@ public class Home extends Base {
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); if (!fromGoogle(i)) route(i); }
     void requests() {
         screen("My requests", this::home);
+        reload = this::requests;
         button("+  New request", this::newRequest);
         run(() -> http("GET", "/rest/v1/service_requests?select=*&order=request_date.desc", null), r -> {
             JSONArray a = new JSONArray(r);

@@ -167,3 +167,6 @@ Timeline|Chronologie|الجدول الزمني
 Videos|Vidéos|الفيديوهات
 Write your message|Écrivez votre message|اكتب رسالتك
 requests not delivered yet|demandes pas encore livrées|طلبات لم يتم تسليمها بعد
+
+request not delivered|demande non livrée|طلب لم يُسلّم
+requests not delivered|demandes non livrées|طلبات لم تُسلّم
