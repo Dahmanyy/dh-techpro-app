@@ -1,0 +1,69 @@
+name: Desktop apps
+on: [workflow_dispatch]
+permissions:
+  contents: write
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.pick.outputs.version }}
+    steps:
+      - name: Pick the next version (1.0.1 ... 1.0.9, 1.1.1 ... 1.9.9, 2.0.1)
+        id: pick
+        run: |
+          set -eo pipefail
+          TAGS=$(gh release list --repo "$REPO" --limit 1000 --json tagName --jq '.[].tagName')
+          LAST=$(echo "$TAGS" | sed -nE 's/^desktop-v([0-9]+\.[0-9]\.[1-9])$/\1/p' | sort -V | tail -n 1)
+          if [ -z "$LAST" ]; then
+            MAJOR=1; MINOR=0; PATCH=1
+          else
+            IFS=. read -r MAJOR MINOR PATCH <<< "$LAST"
+            if [ "$PATCH" -lt 9 ]; then PATCH=$((PATCH + 1))
+            elif [ "$MINOR" -lt 9 ]; then MINOR=$((MINOR + 1)); PATCH=1
+            else MAJOR=$((MAJOR + 1)); MINOR=0; PATCH=1
+            fi
+          fi
+          echo "version=$MAJOR.$MINOR.$PATCH" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+  build:
+    needs: version
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run: { working-directory: desktop, shell: bash }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Set the version and repository
+        run: |
+          npm version "${{ needs.version.outputs.version }}" --no-git-tag-version --allow-same-version
+          echo "var REPO=\"${{ github.repository }}\";" > repo.js
+      - run: npm install
+      - run: npx electron-builder --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.AppImage
+  release:
+    needs: [version, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true }
+      - name: Publish the release
+        run: gh release create "desktop-v$VERSION" *.exe *.AppImage --repo "$REPO" --title "Desktop v$VERSION" --notes "DH TechPro for Windows and Linux" --latest=false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          VERSION: ${{ needs.version.outputs.version }}
