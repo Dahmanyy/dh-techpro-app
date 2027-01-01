@@ -1,9 +1,14 @@
 {
   "name": "dh-techpro",
-  "version": "1.0.0",
-  "description": "DH TechPro",
+  "productName": "DH TechPro",
+  "version": "1.0.1",
+  "description": "DH TechPro - repair requests for your PC",
   "author": "Abderrahmen Benali",
   "main": "main.js",
+  "dhKind": "customer",
+  "scripts": {
+    "start": "electron ."
+  },
   "devDependencies": {
     "electron": "37.2.0",
     "electron-builder": "26.0.12"
@@ -11,17 +16,74 @@
   "build": {
     "appId": "com.dhtechpro.customer",
     "productName": "DH TechPro",
+    "copyright": "Abderrahmen Benali",
+    "directories": {
+      "buildResources": "build"
+    },
     "files": [
-      "*.js",
-      "*.html"
+      "main.js",
+      "preload.js",
+      "index.html",
+      "*.css",
+      "common.js",
+      "app.js",
+      "config.js",
+      "repo.js",
+      "lang.js",
+      "logo.svg",
+      "icon.png",
+      "vendor/**"
+    ],
+    "protocols": [
+      {
+        "name": "DH TechPro",
+        "schemes": [
+          "dhtechpro"
+        ]
+      }
     ],
     "win": {
-      "target": "nsis"
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "DH TechPro",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "artifactName": "DH-TechPro-Setup-${version}.${ext}"
     },
     "linux": {
-      "target": "AppImage",
-      "category": "Utility"
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "synopsis": "DH TechPro - repair requests for your PC",
+      "executableName": "dh-techpro",
+      "mimeTypes": [
+        "x-scheme-handler/dhtechpro"
+      ]
     },
-    "artifactName": "DH-TechPro-${version}.${ext}"
+    "appImage": {
+      "artifactName": "DH-TechPro-${version}.${ext}"
+    }
   }
 }
