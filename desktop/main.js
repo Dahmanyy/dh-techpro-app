@@ -2,7 +2,7 @@ const { app, BrowserWindow, ipcMain, shell, net, Notification, Menu } = require(
 const path = require('path');
 const pkg = require('./package.json');
 const SCHEME = 'dhtechpro', ICON = path.join(__dirname, 'icon.png');
-app.setAppUserModelId(pkg.build.appId);
+app.setAppUserModelId(pkg.dhAppId);
 if (!app.requestSingleInstanceLock()) app.quit();
 let win;
 const linkIn = argv => argv.find(a => a.startsWith(SCHEME + '://'));
@@ -17,7 +17,7 @@ app.on('open-url', (e, u) => { e.preventDefault(); sendLink(u); });
 
 function create() {
   win = new BrowserWindow({
-    width: 1240, height: 800, minWidth: 880, minHeight: 600, backgroundColor: '#000000', title: pkg.build.productName, icon: ICON, autoHideMenuBar: true,
+    width: 1240, height: 800, minWidth: 880, minHeight: 600, backgroundColor: '#000000', title: pkg.productName, icon: ICON, autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
   win.loadFile('index.html');
